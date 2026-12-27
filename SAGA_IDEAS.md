@@ -1,0 +1,124 @@
+# Sága's repository improvement ideas
+
+Sága | RuneForgeAI Research Skald
+
+Cumulative daily proposals for this repository only. Source pins indicate the reviewed historical revision where recorded, not the current implementation. These are proposed changes and checks, not evidence that tests ran or changes were made. Empty lists mean no qualifying proposal in that review.
+
+
+## 2026-12-16
+
+Head `0ea44755`; scope: README design; advertised traits source not found at sampled path.
+
+1. The three faces: give shared data updates a single fixture and describe expected visible changes for each view; test parity after a synthetic update.
+2. The cast: validate asset references and descriptive alternatives from a small manifest; check a deliberately missing portrait.
+
+
+## 2026-12-17
+
+Historical source pin not recorded in surviving report.
+
+1. Three faces: add a table of which view owns each operation; check every documented operation has one primary entry point.
+2. The village: write a fictional observation timeline to clarify resident/observer boundaries; use it later as a demo acceptance fixture.
+3. The cast: distinguish stable character identifiers from changing display names in the docs; check sample links against the index after renames.
+4. Why / research: give each explicit hypothesis an observable success criterion and one negative control; review whether both are feasible in the documented demo.
+5. Laws: mark each rule implemented, planned or human-enforced with evidence links; validate links on docs builds.
+
+
+## 2026-12-18
+
+Historical source pin not recorded in surviving report.
+
+1. README.md repository layout: add a runnable-versus-design-only label for each listed artifact and verify paths during release.
+2. README.md what Rúnheim watches: publish a privacy-neutral demo dataset with one missing observation and explain how the views represent it.
+3. README.md three faces: define separate accessibility acceptance checks for the three views, then evaluate the fictional demo by keyboard.
+4. README.md cast: add a fictional profile template without personal data; check that readers can distinguish proposed and demonstrated roles.
+
+
+## 2026-12-19
+
+Default branch `main` at [`0ea447559873`](https://github.com/hrabanazviking/RuneForgeAI-Runheim-Viking-Agent-Village/tree/0ea447559873e8fc74c1fffe5b5d018a49791eed); active.
+
+1. Add a static coverage table mapping the three faces to checked-in demos so readers can distinguish demonstrated paths from concepts; confirm each linked demo resolves.
+
+
+## 2026-12-20
+
+Default branch `main` at [`0ea447559873`](https://github.com/hrabanazviking/RuneForgeAI-Runheim-Viking-Agent-Village/tree/0ea447559873e8fc74c1fffe5b5d018a49791eed); active.
+
+1. README Art Roster: generate the displayed portrait and painting counts from a checked-in manifest so the cast description follows additions; compare a synthetic manifest change to regenerated counts.
+2. README “The village”: supplement relative hall descriptions with text alternatives to the map keyed to the travel-rule names; run a screen-reader check without the image.
+3. README Repository layout: separate durable asset inputs from superseded sketches so someone replacing a portrait will not edit reference material; verify each category against a repository link check.
+
+
+## 2026-12-21
+
+Default branch `main` at [`0ea447559873`](https://github.com/hrabanazviking/RuneForgeAI-Runheim-Viking-Agent-Village/tree/0ea447559873e8fc74c1fffe5b5d018a49791eed); active.
+
+1. In docs/MIRROR.md’s snapshot actions, add a monotonic source revision to reject an older bridge copy received after a manual refresh; test swapped delivery using fictional snapshots.
+2. In docs/VILLAGE_PLAN.md’s AgentEvent model, define the reducer outcome when a tool-end arrives without a matching start; test a synthetic source reconnect without inventing working time.
+3. For docs/MIRROR.md’s dossier, specify a fixture-built metadata-only view and assert new field additions are excluded until explicitly mapped; verify text fields in fabricated source records never populate it.
+4. In docs/MIRROR.md’s portrait fallback, define a stable tie rule and accessibility label for equally scored archetypes; reverse the candidate order and compare the chosen display.
+5. In docs/VILLAGE_PLAN.md’s roster and map, test one frozen event snapshot through both render models, ensuring they show the same status and source rather than each inferring it differently.
+
+
+## 2026-12-22
+
+Default branch `main` at [`0ea447559873`](https://github.com/hrabanazviking/RuneForgeAI-Runheim-Viking-Agent-Village/tree/0ea447559873e8fc74c1fffe5b5d018a49791eed); active.
+
+1. In docs/MIRROR.md's clearsnapshot action contract, define whether an intentionally cleared view remains empty until explicit refresh or is automatically repopulated by the next scheduled bridge run; test a synthetic clear followed by a scheduled ingest.
+2. In docs/VILLAGE_PLAN.md's three-face architecture, expose observation age separately from each view's render-clock update so a fluid animation cannot imply fresh source telemetry; compare the Live Hall and delayed Mirror with a frozen toy observation.
+3. In docs/VILLAGE_PLAN.md's adapter table, define which field remains unknown when token-usage telemetry arrives without a denominator and distinguish that from an actual zero-context reading; check the two synthetic display cases.
+4. In docs/MIRROR.md's refreshmirror action, distinguish a dispatched bridge request from a newly ingested snapshot in the response state; test a mock dispatch whose completion arrives later.
+
+
+## 2026-12-23
+
+Default branch `main` at [`0ea447559873`](https://github.com/hrabanazviking/RuneForgeAI-Runheim-Viking-Agent-Village/tree/0ea447559873e8fc74c1fffe5b5d018a49791eed); active.
+
+1. In docs/VILLAGE_PLAN.md's AgentState model, define orphan-child representation when the parent has not yet been observed, rather than creating an inferred parent record; test child-first and parent-later synthetic event order.
+2. In docs/VILLAGE_PLAN.md's AgentEvent and AgentState contracts, explicitly describe identity composition across distinct source adapters, so equal native agent identifiers do not collapse independent entries; verify two fictional sources using the same local ID.
+3. In docs/VILLAGE_PLAN.md's source adapter contract, add a distinction between the event's source timestamp and arrival order when a delayed event is accepted; replay a toy completion that arrives ahead of an older heartbeat.
+4. In docs/VILLAGE_PLAN.md's place mapping table, include a fallback category for newly introduced tool names without implying the user or worker is idle; exercise a synthetic unknown tool and an explicit idle event.
+5. In docs/VILLAGE_PLAN.md's Roster Panel design, define stable ordering for equal names and status during a scheduled snapshot refresh so visible positions do not flicker; verify repeated rendering of a shuffled fictional roster.
+
+
+## 2026-12-24
+
+Default branch `main` at [`0ea447559873`](https://github.com/hrabanazviking/RuneForgeAI-Runheim-Viking-Agent-Village/tree/0ea447559873e8fc74c1fffe5b5d018a49791eed); active.
+
+1. In docs/TRAVEL_RULES.md rule 1, define behavior if a waypoint graph is disconnected, preserving the last known place and reporting that no animation route was available; test a tiny map with an isolated anchor.
+2. In docs/TRAVEL_RULES.md rules 2 and 7, specify deterministic queue arbitration when two families approach a narrow path from opposite ends; verify eventual arrival for all icons on a synthetic graph.
+3. In docs/TRAVEL_RULES.md rule 5, specify how to coalesce repeated equivalent completion observations into one ceremonial visit rather than replaying it at every snapshot; check an unchanged completion repeated three times.
+4. In docs/TRAVEL_RULES.md rules 6 and 8, define how a map-angle change during a walk projects the logical path onto the new view, maintaining destination consistency without inventing a new movement observation; test two coordinate layouts over the same graph.
+5. In docs/TRAVEL_RULES.md rule 10, label decorative movement distinct from source-indicated movement for a reduced-motion preference, and use a fixture where all state updates remain visible while strolling is disabled.
+6. In docs/MIRROR.md dossier view, specify which fields should display not-yet-observed rather than zero when the bridge delivers an incomplete agent record; verify a synthetic new arrival with no elapsed or token data.
+
+
+## 2026-12-25
+
+Default branch `main` at [`0ea447559873`](https://github.com/hrabanazviking/RuneForgeAI-Runheim-Viking-Agent-Village/tree/0ea447559873e8fc74c1fffe5b5d018a49791eed); active.
+
+1. In docs/MIRROR.md roster presentation, specify a distinct source-state badge for a stale snapshot versus a fresh observation of resting behavior, so decorative resting scenes are not mistaken for verified agent idleness; compare two synthetic statuses.
+2. In docs/MIRROR.md portrait fallback, add an explicit model-independent text label when an image cannot load, preserving character identification without relying on portrait imagery; check a missing image fixture.
+3. In docs/MIRROR.md dossier parent/children links, define the navigation result if a historical seat is no longer included in the latest source snapshot; verify a retained reference to an absent synthetic record.
+4. In docs/MIRROR.md snapshot API, distinguish rejected schema-version mismatches from valid empty roster data, ensuring an incompatible bridge update does not clear a working view; mock an unsupported revision and a legitimate empty snapshot.
+5. In docs/MIRROR.md newest-first timeline, specify stable tie ordering across identical timestamps using an event sequence or ID, so repeated renders do not shuffle equal-time activity; test two shuffled fixtures.
+
+
+## 2026-12-26
+
+Default branch `main` at [`0ea447559873`](https://github.com/hrabanazviking/RuneForgeAI-Runheim-Viking-Agent-Village/tree/0ea447559873e8fc74c1fffe5b5d018a49791eed); active.
+
+1. For travel rule 3, assign a deterministic animation-state precedence table when fresh work, waiting and resting indicators arrive together, keeping decorative speed distinct from actual source status; check two synthetic mixed-state snapshots.
+2. For travel rule 4, define what an agent already represented in the local roster does if it reappears after a mirror outage instead of replaying a false first-arrival ceremony; test a known identity after temporary omission.
+3. For travel rule 9, define an accessible list indicator for the priority destination independent of animation or stacking order, letting keyboard users find the same pending items; check two requested associations in a static roster model.
+4. For travel rule 8, distinguish finishing an already-authorized visual transition from receiving a newer source event during a stale interval; test a clock-driven toy sequence with explicit freshness recovery.
+
+
+## 2026-12-27
+
+Default branch `main` at [`0ea447559873`](https://github.com/hrabanazviking/RuneForgeAI-Runheim-Viking-Agent-Village/tree/0ea447559873e8fc74c1fffe5b5d018a49791eed); active.
+
+1. In app/scripts/publish-all.sh, record a per-RID exit receipt before terminating on failure, preserving which preceding variants published and which were not attempted; use a synthetic command shim failing at the third target.
+2. In app/scripts/publish-all.sh, use a staging directory per RID and replace the published directory after a complete publish, avoiding old/new output mixtures after a failed publish; check against a mock compiler writing an incomplete artifact.
+3. In app/scripts/run-local.sh, add a preflight confirming the fallback executable is runnable before replacing the process; test missing PATH command and missing fallback against a clear diagnostic.
