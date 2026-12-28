@@ -122,3 +122,16 @@ Default branch `main` at [`0ea447559873`](https://github.com/hrabanazviking/Rune
 1. In app/scripts/publish-all.sh, record a per-RID exit receipt before terminating on failure, preserving which preceding variants published and which were not attempted; use a synthetic command shim failing at the third target.
 2. In app/scripts/publish-all.sh, use a staging directory per RID and replace the published directory after a complete publish, avoiding old/new output mixtures after a failed publish; check against a mock compiler writing an incomplete artifact.
 3. In app/scripts/run-local.sh, add a preflight confirming the fallback executable is runnable before replacing the process; test missing PATH command and missing fallback against a clear diagnostic.
+
+## 2026-12-28
+
+Default branch `main` at [`931bf98300a9`](https://github.com/hrabanazviking/RuneForgeAI-Runheim-Viking-Agent-Village/tree/931bf98300a99ae7dbbc521993483367d36cb03d); active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Read-only static source/proposal review at pinned head; cumulative SAGA_IDEAS.md checked; no execution.
+
+1. In app/scripts/run-local.sh, quote and validate an explicitly supplied DOTNET override without silently switching it to a fallback; use a mock executable and malformed explicit path so user intent is clear.
+2. In app/scripts/publish-all.sh, add manifest recording SDK version and requested RID per output separately from publication status; compare two synthetic shim outputs and ensure no runtime execution proof is claimed.
+3. In app/scripts/run-local.sh, make loopback the local-development default or explicitly warn on wildcard bind, preserving opt-in remote configuration; test with harmless command shim asserting ASPNETCORE_URLS value.
+4. Design-only: docs/VILLAGE_PLAN.md §3 unified model, specify unknown event-kind handling (retain unsupported envelope metadata but never invent agent state) and check replay with a newer producer's synthetic event.
+
+Limitations: No tests run, no edits. Limited to inspected files and no padding to ten.
