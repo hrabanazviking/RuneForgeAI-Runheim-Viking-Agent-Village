@@ -135,3 +135,22 @@ Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Read-only sta
 4. Design-only: docs/VILLAGE_PLAN.md §3 unified model, specify unknown event-kind handling (retain unsupported envelope metadata but never invent agent state) and check replay with a newer producer's synthetic event.
 
 Limitations: No tests run, no edits. Limited to inspected files and no padding to ten.
+
+## 2026-12-29
+
+Default branch `main` at [`e12afc2da70d`](https://github.com/hrabanazviking/RuneForgeAI-Runheim-Viking-Agent-Village/tree/e12afc2da70d1b634af5f346a768375e2fb1bf78); active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Code: app/Runheim.Server/Jarl.cs and Program.cs; cumulative ledger.
+
+1. In app/Runheim.Server/Jarl.cs LoadState, apply the same own-status length constraint as SetOwnStatus on restored data and independently preserve the valid place field; use a temporary malformed state fixture.
+2. In Jarl.cs GetState, read chosen place, timestamps and own status under one state lock to avoid constructing a mixed-revision village state; test a controlled update between getters.
+3. In Jarl.cs GetState, explicitly classify future-dated bridge snapshot times as clock skew rather than fresh observations; inject a fake clock and future receipt.
+4. In Jarl.cs PersistState, expose in-memory-only versus durable success status to the caller, since save failures currently only log; test a mocked failing file operation without altering live data.
+5. In Jarl.cs SetOwnStatus, define whether the advertised character limit counts UTF-16 code units or grapheme clusters and test emoji and combining sequences at the boundary.
+6. In app/Runheim.Server/Program.cs VillageStore, return Snapshot and ReceivedAt from a single versioned read view; test a concurrent Clear between previously separate reads.
+7. In Program.cs /api/snapshot, validate agent row shape and timestamp before replacing a last known-good snapshot; test an ordinary malformed row and verify previous state remains.
+8. In Program.cs /api/events, coalesce superseded full-state updates in a bounded subscriber channel while leaving heartbeat semantics explicit; test a fake slow listener and newest snapshot delivery.
+9. In Program.cs SseHub.Broadcast, include a monotonic snapshot revision in published events to let clients reject older delivery order; test two synthetic overlapping updates.
+10. In Program.cs /api/jarl/move, distinguish a non-string place value from explicit null or absent place, preventing malformed input from resetting a valid choice; test an ordinary integer and explicit null.
+
+Limitations: Static proposal-only review; no tests run. Fewer than ten where additional distinct evidence was insufficient.
