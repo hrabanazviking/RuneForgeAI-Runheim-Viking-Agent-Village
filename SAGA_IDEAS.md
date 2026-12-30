@@ -154,3 +154,44 @@ Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Code: app/Run
 10. In Program.cs /api/jarl/move, distinguish a non-string place value from explicit null or absent place, preventing malformed input from resetting a valid choice; test an ordinary integer and explicit null.
 
 Limitations: Static proposal-only review; no tests run. Fewer than ten where additional distinct evidence was insufficient.
+
+
+## 2026-12-30
+
+Default branch `main` at [`a8591e133d94`](https://github.com/hrabanazviking/RuneForgeAI-Runheim-Viking-Agent-Village/tree/a8591e133d9484cc7baf90fc52ad5f926b6df33e); public, active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Static pinned-source review of app/Runheim.Server/Program.cs; Jarl.cs; README and cumulative dated SAGA_IDEAS.md compared including December 29. No execution. Second sample: app/Runheim.Server/Jarl.cs. Compared prior ledger for these symbols.
+
+1. **app/Runheim.Server/Program.cs ResolveRoot** — Make fallback after a missing explicitly configured path opt-in or visibly diagnosed, rather than silently searching another folder.
+   - Payoff: Avoid serving unintended assets after a typo.
+   - Check: Temporary roots with an invalid explicit path and valid fallback.
+2. **app/Runheim.Server/Program.cs BuildVillagePayload** — Treat malformed last_seen values as unknown observation time alongside stale status.
+   - Payoff: Avoid assuming parse failure means recent activity.
+   - Check: Fake agent with invalid timestamp vs omitted timestamp.
+3. **app/Runheim.Server/Program.cs BuildVillagePayload** — Use a typed lookup for status/place and explicit unknown value presentation rather than direct GetValue<string>.
+   - Payoff: Keep renderer responsive on bad bridge schema.
+   - Check: Synthetic non-string status/place fixture.
+4. **app/Runheim.Server/Program.cs /api/jarl/status** — Reject arrays and other non-object JSON payloads instead of interpreting them as clear commands.
+   - Payoff: Preserve existing user status on malformed updates.
+   - Check: Ordinary empty array, JSON object missing text, explicit null.
+5. **app/Runheim.Server/Program.cs /api/events** — Tie heartbeat task cancellation to handler lifetime even on an ordinary response writer failure.
+   - Payoff: Avoid orphan background loops after failed connection.
+   - Check: Failing fake writer with heartbeat completion assertion.
+6. **app/Runheim.Server/Jarl.cs ProbeSession** — Use monotonic elapsed clock for probe cache expiration instead of local wall-clock subtraction.
+   - Payoff: Avoid stale probe after clock adjustment.
+   - Check: Fake clock rollback and 15-second elapsed.
+7. **app/Runheim.Server/Jarl.cs ProbeSessionUncached** — Parse explicit missing and unrecognized Active/IdleHint properties as unknown, rather than false/zero.
+   - Payoff: Avoid reporting activity from absent signals.
+   - Check: Fake loginctl response missing IdleHint.
+8. **app/Runheim.Server/Jarl.cs RunLoginCtl** — Drain stderr asynchronously as well as stdout to avoid pipe-induced deadline waits.
+   - Payoff: More robust bounded login probe.
+   - Check: Fake process producing stderr then returning.
+9. **app/Runheim.Server/Jarl.cs TryReadMonotonicUsec** — Validate parsed seconds finite/nonnegative and representable before unsigned conversion.
+   - Payoff: Avoid nonsensical elapsed estimates from malformed data.
+   - Check: Synthetic NaN, negative and normal uptime strings.
+10. **app/Runheim.Server/Jarl.cs ProbeSessionUncached** — Prefer configured active local seat discriminator over always taking first seat0 or first row; expose absence as unsupported observation.
+   - Payoff: Avoid assuming another session represents user activity.
+   - Check: Mock list with multiple seats and unknown active status.
+
+Coverage note: Ten qualifying proposals; bounded sample, no execution.
+
