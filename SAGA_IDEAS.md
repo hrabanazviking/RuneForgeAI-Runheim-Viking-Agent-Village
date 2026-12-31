@@ -195,3 +195,28 @@ Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Static pinned
 
 Coverage note: Ten qualifying proposals; bounded sample, no execution.
 
+
+
+## 2026-12-31
+
+Default branch `main` at [`91e5c2265915`](https://github.com/hrabanazviking/RuneForgeAI-Runheim-Viking-Agent-Village/tree/91e5c2265915c199349ca27032dc487e435631e7); public, active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: bounded pinned-source sample and cumulative idea-ledger comparison. No execution.
+
+1. **app/Runheim.Server/Program.cs SseHub.Broadcast** — Measure aggregate client queue length or pending broadcast pressure
+   - Payoff: Observes slow-consumer impact
+   - Check: Mock two fast and one delayed consumer
+2. **app/Runheim.Server/Jarl.cs LoadState** — Distinguish missing saved state from invalid persisted JSON in diagnostic status
+   - Payoff: Makes recovery conditions visible
+   - Check: Fixture missing and malformed file
+3. **app/Runheim.Server/Jarl.cs PersistState** — Include state schema version in saved payload before future extensions
+   - Payoff: Preserves backward migration contract
+   - Check: Load old fixture then reserialize
+4. **app/Runheim.Server/Jarl.cs FormatAge** — Specify display for future timestamps following clock synchronization
+   - Payoff: Avoids confusing negative age labels
+   - Check: Synthetic negative and zero times
+5. **app/scripts/publish-all.sh** — Validate selected SDK executable after fallback resolution and emit clear diagnostic before first RID
+   - Payoff: Improves setup failures
+   - Check: Fake PATH and absent fallback executable
+
+Coverage note: 5 qualifying public proposals; bounded sample, no code changes or tests executed.
