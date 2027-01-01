@@ -220,3 +220,43 @@ Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: bounded pinne
    - Check: Fake PATH and absent fallback executable
 
 Coverage note: 5 qualifying public proposals; bounded sample, no code changes or tests executed.
+
+
+## 2027-01-01
+
+Default branch `main` at [`034e6d302b2b`](https://github.com/hrabanazviking/RuneForgeAI-Runheim-Viking-Agent-Village/tree/034e6d302b2b59701c8cc3bac27994c9d58913a2); public, active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: bounded pinned-source sample and cumulative idea-ledger comparison. No execution.
+
+1. **app/Runheim.Server/Jarl.cs AllPlaceIds** — Immutable place collection: Expose place IDs through immutable or defensive collection rather than public mutable array.
+   - Payoff: Preserves consistent map vocabulary.
+   - Check: Attempt caller-side array modification, then verify other consumers see original IDs..
+2. **app/Runheim.Server/Jarl.cs Visits** — Place vocabulary conformance: Add fixture that visit mappings fully match declared non-home places and no station names are empty.
+   - Payoff: Prevents map and text drift.
+   - Check: Enumerate all IDs and mapping keys..
+3. **app/Runheim.Server/Jarl.cs SetChosenPlace** — No-op transition attribution: Test repeated same-place setting behavior and define whether choice timestamp should change or preserve first choice.
+   - Payoff: Clarifies deliberate status refresh versus movement.
+   - Check: Inject controlled clock and two equal choices..
+4. **docs/TRAVEL_RULES.md rules 4–5** — Arrival and completion ordering fixture: Define animation outcome when spawn is followed by completion before first arrival ends.
+   - Payoff: Preserves logical path sequence.
+   - Check: Synthetic snapshots with immediately completed new agent..
+5. **docs/TRAVEL_RULES.md rules 6–8** — Snapshot supersession fixture: Specify when stale animation may be shortened versus interrupted by fresh event while preserving real station truth.
+   - Payoff: Prevents theatrical animation masking current state.
+   - Check: Toy hidden-view update and later fresher snapshot..
+6. **docs/TRAVEL_RULES.md rule 7** — Family movement overflow test: Define scalable offset allocation when a large synthetic subagent cohort shares path segments.
+   - Payoff: Helps maintain readability under load.
+   - Check: Test waypoint occupancy with 160 generic agent symbols..
+7. **app/Runheim.Server/Program.cs /api/health** — Health readiness distinctions: Distinguish app running, asset readiness and snapshot freshness as separate flags.
+   - Payoff: Avoids treating process liveness as usable data.
+   - Check: Fake absent asset folder and stale snapshot..
+8. **app/Runheim.Server/Program.cs ExpandHome** — Portable path fixture: Test plain absolute paths and both supported home-prefix separator forms against injected home path.
+   - Payoff: Preserves intended cross-platform config.
+   - Check: Toy Linux and Windows path inputs..
+9. **app/Runheim.Server/Program.cs BuildVillagePayload** — Computed stale-basis label: Separate snapshot-level age and per-agent observation age in effective status output.
+   - Payoff: Makes resting state source explainable.
+   - Check: Mock fresh snapshot carrying older agent observation..
+10. **app/Runheim.Server/Program.cs BuildVillagePayload** — Finished-state display fixture: Check a stale completed and stale failed agent retain terminal status and spoken place while stale active agent displays resting.
+   - Payoff: Protects truthfulness when adapter stops updating.
+   - Check: Three synthetic agent rows..
+
+Coverage note: 10 qualifying public proposals; bounded sample, no code changes or tests executed.
